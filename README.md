@@ -115,7 +115,7 @@ kubectl apply -f configmap.yaml
 
 ---
 
-## Step 3: Set Up Local Registry & Build App Images
+## Step 3: Set Up Local Registry & Build App Images(mcpServer and FastAPI images will store in this registry)
 
 ### 3.1 Deploy Local Registry & Configure K3s
 
@@ -123,7 +123,9 @@ Apply `registry.yaml` and configure K3s `containerd` to allow HTTP pulls from `l
 
 ```bash
 kubectl apply -f registry.yaml
-
+```
+# below instruction will direct k3s cluster to take images from new registry
+```bash
 sudo tee /etc/rancher/k3s/registries.yaml <<'EOF'
 mirrors:
   "localhost:30500":
@@ -156,9 +158,7 @@ docker push localhost:30500/mcp-server:0.1
 Deploy storage, MySQL, FastAPI, and the MCP Server in one batch:
 
 ```bash
-kubectl apply -f mysql-pvc.yaml \
-  -f mysql-service.yaml \
-  -f mysql.yaml \
+kubectl apply -f mysql.yaml \
   -f fastApi.yaml \
   -f mcp-server.yaml
 ```
@@ -211,5 +211,5 @@ cloudflared tunnel --url http://localhost:30001
 
 ## Troubleshooting
 
-* **`init.sql` did not create tables:** MySQL runs `/docker-entrypoint-initdb.d/init.sql` only when initializing an empty PVC on first boot. Delete the deployment and PVC (`kubectl delete -f mysql.yaml -f mysql-pvc.yaml`) before re-applying if you need a fresh initialization.
+* **`init.sql` did not create tables:** MySQL runs `/docker-entrypoint-initdb.d/init.sql` only when initializing an empty PVC on first boot. Delete the deployment and PVC (`kubectl delete -f mysql.yaml`) before re-applying if you need a fresh initialization.
 * **`ImagePullBackOff` on `localhost:30500`:** Confirm `/etc/rancher/k3s/registries.yaml` exists and run `sudo systemctl restart k3s`.
