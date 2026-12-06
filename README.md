@@ -21,7 +21,7 @@ Follow this deployment order so encryption, namespaces, configuration, and conta
 1. **Enable K3s secrets encryption at rest** (`/etc/rancher/k3s/config.yaml` + key rotation).
 2. **Encrypt & apply secrets (`SOPS + age`)**, then **deploy the Namespace and ConfigMap first** (`mcp-project-ns.yaml`, `configmap.yaml`).
 3. **Set up the local K3s registry (`registry.yaml`)**, manually clone `pyApiForMysqlQuery` & `mcpServer`, and build/push their Docker images.
-4. **Apply all remaining Kubernetes YAML manifests together** (`mysql-pvc.yaml`, `mysql-service.yaml`, `mysql.yaml`, `fastApi.yaml`, `mcp-server.yaml`).
+4. **Apply all remaining Kubernetes YAML manifests together** (`mysql.yaml`, `fastApi.yaml`, `mcp-server.yaml`).
 5. **Start Cloudflare Tunnel (`cloudflared`)** and **test with Claude AI**.
 
 ---
